@@ -1,75 +1,37 @@
-# Nuxt Minimal Starter
+# Portfolio de Isaac Mayné
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Web de una sola página hecha con Nuxt 4, Vue 3 y Tailwind CSS 4.
 
-## Setup
-
-Make sure to install dependencies:
+## Comandos
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+pnpm dev       # desarrollo en http://localhost:3000
+pnpm build     # compilación de producción
+pnpm preview   # sirve la compilación
 ```
 
-## Development Server
+## Variables de entorno
 
-Start the development server on `http://localhost:3000`:
+| Variable | Para qué |
+| --- | --- |
+| `NUXT_PUBLIC_SITE_URL` | URL canónica, sitemap y Open Graph. |
+| `NUXT_PUBLIC_EMAIL` | Email de contacto. |
+| `NUXT_PUBLIC_LINKEDIN_URL` | Perfil de LinkedIn. |
+| `NUXT_PUBLIC_GITHUB_URL` | Perfil de GitHub. |
 
-```bash
-# npm
-npm run dev
+Si un enlace de contacto está vacío, no se muestra. La portada se prerenderiza, así que las variables tienen que estar definidas **al compilar**: después de cambiarlas hay que volver a compilar.
 
-# pnpm
-pnpm dev
+## Dónde editar el contenido
 
-# yarn
-yarn dev
+| Qué | Archivo |
+| --- | --- |
+| Nombre, titular, bio y especialidades | `app/data/profile.ts` |
+| Proyectos | `app/data/projects.ts` |
+| Habilidades | `app/data/skills.ts` |
+| Experiencia | `app/data/experience.ts` |
+| Formación | `app/data/education.ts` |
 
-# bun
-bun run dev
-```
+Cada entrada de experiencia y formación lleva un `span` que dibuja su barra en el gráfico. El gráfico empieza en `CHART_START` (`app/data/timeline.ts`) y su borde «Hoy» es el mes en que se compila: para que avance hay que volver a compilar y desplegar.
 
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Las capturas de los proyectos están en `public/images/projects/` y la imagen para redes en `public/images/og.png`.

@@ -9,21 +9,18 @@ export function useContactLinks(): ContactLink[] {
       label: 'Email',
       value: email,
       href: `mailto:${email}`,
-      icon: 'mail',
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
       value: linkedinUrl.replace(/^https?:\/\//, ''),
       href: linkedinUrl,
-      icon: 'linkedin',
     },
     {
       id: 'github',
       label: 'GitHub',
       value: githubUrl.replace(/^https?:\/\//, ''),
       href: githubUrl,
-      icon: 'github',
     },
-  ]
+  ].filter(link => link.value)
 }

@@ -2,8 +2,8 @@ import type { Profile } from '~/types'
 
 export const profile: Profile = {
   name: 'Isaac Mayné',
-  callsign: 'FULL-STACK WEB ENGINEER',
-  experienceYears: 6,
+  role: 'Desarrollador web full-stack',
+  headline: 'Isaac Mayné, desarrollador web full-stack: de la arquitectura al despliegue.',
   bio: 'Desarrollador web especializado en la creación de plataformas digitales escalables, desde la arquitectura frontend hasta la automatización de procesos y el despliegue en infraestructuras cloud. Trabajo principalmente con Nuxt, Vue, TypeScript, Supabase y Cloudflare para construir productos rápidos, mantenibles y optimizados para SEO. Me apasiona transformar ideas en proyectos reales, combinando desarrollo web, inteligencia artificial y automatización para crear soluciones útiles y orientadas al usuario.',
 
   tech: [

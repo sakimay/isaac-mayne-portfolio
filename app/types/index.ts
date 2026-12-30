@@ -1,4 +1,19 @@
-export type ModuleId = 'about' | 'projects' | 'skills' | 'experience' | 'education' | 'contact'
+export type TimelineKind = 'propio' | 'empleo' | 'otros' | 'formacion'
+
+export interface TimelineSpan {
+  label: string
+  /** 'YYYY-MM' */
+  start: string
+  /** 'YYYY-MM', inclusivo. Sin `end` = actualidad. */
+  end?: string
+}
+
+export interface TimelineItem extends TimelineSpan {
+  id: string
+  kind: TimelineKind
+  period: string
+  href: string
+}
 
 export interface Project {
   id: string
@@ -8,12 +23,18 @@ export interface Project {
   status: 'online' | 'offline' | 'in-development'
   url?: string
   repoUrl?: string
+  role?: string
+  image?: {
+    src: string
+    alt: string
+    width: number
+    height: number
+  }
 }
 
 export interface Skill {
   id: string
   name: string
-  level: number
 }
 
 export interface SkillGroup {
@@ -24,10 +45,12 @@ export interface SkillGroup {
 
 export interface WorkExperienceEntry {
   id: string
+  kind: 'propio' | 'empleo'
   role: string
   company: string
   location?: string
   period: string
+  span: TimelineSpan
   highlights: string[]
 }
 
@@ -35,6 +58,7 @@ export interface OtherExperienceEntry {
   id: string
   role: string
   period: string
+  span: TimelineSpan
   description: string
 }
 
@@ -43,13 +67,14 @@ export interface EducationEntry {
   title: string
   institution: string
   period: string
+  span: TimelineSpan
   description?: string
 }
 
 export interface Profile {
   name: string
-  callsign: string
-  experienceYears: number
+  role: string
+  headline: string
   bio: string
   tech: string[]
   specialties: string[]
@@ -60,13 +85,4 @@ export interface ContactLink {
   label: string
   value: string
   href: string
-  icon: string
-}
-
-export interface ModuleDefinition {
-  id: ModuleId
-  label: string
-  subtitle: string
-  icon: string
-  angle: number
 }
