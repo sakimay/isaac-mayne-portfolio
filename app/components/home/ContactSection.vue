@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import ExternalLink from '~/components/site/ExternalLink.vue'
-import { useContactLinks } from '~/data/contact'
+import { useContactLinks, useEmail } from '~/data/contact'
 
-const links = useContactLinks()
-const email = links.find(link => link.id === 'email')
-const profiles = links.filter(link => link.id !== 'email')
+const profiles = useContactLinks()
+const { hasEmail, address } = useEmail()
+
+// Con `v-html`: un <noscript> escrito en la plantilla provoca avisos de hidratación.
+const noScript = '<noscript><p class="mt-3 text-lg">Para ver la dirección de email hace falta JavaScript.</p></noscript>'
 </script>
 
 <template>
@@ -12,9 +14,13 @@ const profiles = links.filter(link => link.id !== 'email')
     <div class="tile gradient reveal !py-12 md:!px-12 md:!py-16">
       <h2>Hablemos.</h2>
 
-      <p v-if="email" class="mt-6">
-        <a :href="email.href" class="email inline-block underline-offset-8 hover:underline">{{ email.value }}</a>
-      </p>
+      <template v-if="hasEmail">
+        <p class="mt-6">
+          <a v-if="address" :href="`mailto:${address}`" class="email inline-block underline-offset-8 hover:underline">{{ address }}</a>
+          <span v-else class="email inline-block">Escríbeme por email</span>
+        </p>
+        <div v-html="noScript" />
+      </template>
 
       <ul v-if="profiles.length" class="mt-8 flex flex-wrap gap-3 text-lg font-medium">
         <li v-for="link in profiles" :key="link.id" class="profile">

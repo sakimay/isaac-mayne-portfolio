@@ -7,10 +7,46 @@ const description = 'Portfolio de Isaac Mayné, desarrollador web full-stack esp
 const ogImage = `${siteUrl}/images/og.png`
 const ogImageAlt = 'Isaac Mayné. Desarrollador full-stack. Creo plataformas web de principio a fin.'
 
+// El email no viaja en claro (HTML, payload ni JS): se invierte y se pasa a base64.
+// Se decodifica en el navegador (app/data/contact.ts). Frena a los rastreadores
+// simples; no es cifrado.
+const emailCode = Buffer.from([...(process.env.NUXT_PUBLIC_EMAIL ?? '')].reverse().join('')).toString('base64')
+
+// Cabeceras de seguridad. Como `routeRules`, Nitro las aplica a las respuestas del
+// servidor y, en Netlify, las escribe además en `_headers` para lo estático.
+// 'unsafe-inline' es necesario: Nuxt inyecta scripts y estilos en línea.
+const securityHeaders = {
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; '),
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
+}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  devtools: { enabled: false },
+  $development: {
+    devtools: { enabled: true },
+  },
+  // Solo en producción: la CSP bloquearía la recarga en caliente de desarrollo.
+  $production: {
+    routeRules: {
+      '/**': { headers: securityHeaders },
+    },
+  },
 
   modules: [
     '@nuxt/fonts',
@@ -82,7 +118,7 @@ export default defineNuxtConfig({
     public: {
       siteUrl,
       // Vacíos a propósito: se rellenan con NUXT_PUBLIC_*; nunca publicar un contacto falso.
-      email: '',
+      emailCode,
       linkedinUrl: '',
       githubUrl: '',
     },

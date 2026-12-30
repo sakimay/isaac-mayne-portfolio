@@ -16,17 +16,27 @@ pnpm preview   # sirve la compilación
 | Variable | Para qué |
 | --- | --- |
 | `NUXT_PUBLIC_SITE_URL` | URL canónica, sitemap y Open Graph. |
-| `NUXT_PUBLIC_EMAIL` | Email de contacto. |
+| `NUXT_PUBLIC_EMAIL` | Email de contacto (se publica ofuscado, ver abajo). |
 | `NUXT_PUBLIC_LINKEDIN_URL` | Perfil de LinkedIn. |
 | `NUXT_PUBLIC_GITHUB_URL` | Perfil de GitHub. |
 
 Si un enlace de contacto está vacío, no se muestra. La portada se prerenderiza, así que las variables tienen que estar definidas **al compilar**: después de cambiarlas hay que volver a compilar.
+
+El email no aparece en claro en el HTML, el payload ni el JavaScript: `nuxt.config.ts` lo codifica al compilar y el navegador lo decodifica al cargar la página. Frena a los rastreadores de direcciones más simples, pero no es cifrado: quien ejecute JavaScript puede leerlo.
+
+## Seguridad y despliegue
+
+- Las cabeceras (CSP, `X-Frame-Options`, etc.) están en `securityHeaders`, en `nuxt.config.ts`, y solo se aplican en producción. Si se añade un recurso de otro dominio (analítica, vídeo, fuentes), hay que permitirlo en la CSP.
+- Los módulos de SEO necesitan Node 22.22.3 o 24.15 como mínimo; `netlify.toml` fija Node 24.
+- `pnpm-workspace.yaml` fuerza versiones parcheadas de `tar` y `minimatch`. Hay que quitarlas cuando las dependencias las pidan ellas mismas.
+- Para revisar avisos: `pnpm audit`.
 
 ## Dónde editar el contenido
 
 | Qué | Archivo |
 | --- | --- |
 | Nombre, titular, bio, especialidades y recorrido | `app/data/profile.ts` |
+| Foto de la portada (cuadrada, 800px) | `public/images/isaac-mayne.jpg` |
 | Proyectos | `app/data/projects.ts` |
 | Habilidades | `app/data/skills.ts` |
 | Experiencia | `app/data/experience.ts` |

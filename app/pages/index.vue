@@ -21,7 +21,7 @@ useHead({
         jobTitle: profile.role,
         description: profile.bio,
         url: `${siteUrl}/`,
-        image: `${siteUrl}/images/isaac-image.jpg`,
+        image: `${siteUrl}${profile.photo}`,
         knowsAbout: profile.tech,
         sameAs: [linkedinUrl, githubUrl].filter(Boolean),
       }),

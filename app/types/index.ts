@@ -55,6 +55,7 @@ export interface EducationEntry {
 
 export interface Profile {
   name: string
+  photo: string
   role: string
   headline: string
   stack: string[]

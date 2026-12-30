@@ -1,2 +1,8 @@
 allowBuilds:
   esbuild: true
+
+# Parches de seguridad que sus dependientes aún no aceptan (solo herramientas de compilación).
+# Revisar y quitar cuando nitropack y @mapbox/node-pre-gyp los pidan ellos mismos.
+overrides:
+  'tar@<8.2.1': ^8.2.3
+  'minimatch@>=10.0.0 <11.0.8': 11.0.30
