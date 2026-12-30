@@ -29,6 +29,8 @@ El email no aparece en claro en el HTML, el payload ni el JavaScript: `nuxt.conf
 - Las cabeceras (CSP, `X-Frame-Options`, etc.) están en `securityHeaders`, en `nuxt.config.ts`, y solo se aplican en producción. Si se añade un recurso de otro dominio (analítica, vídeo, fuentes), hay que permitirlo en la CSP.
 - Los módulos de SEO necesitan Node 22.22.3 o 24.15 como mínimo; `netlify.toml` fija Node 24.
 - `pnpm-workspace.yaml` fuerza versiones parcheadas de `tar` y `minimatch`. Hay que quitarlas cuando las dependencias las pidan ellas mismas.
+- La foto de la portada se cachea 7 días en el navegador. Si se cambia, quien ya la tenga puede tardar ese tiempo en ver la nueva; para que sea inmediato, renombrar el archivo (y actualizar `profile.ts` y la regla de `nuxt.config.ts`).
+- Antes de compilar en local con el preset de Netlify, borrar `.output`: si no, la portada prerenderizada puede salir de la compilación anterior.
 - Para revisar avisos: `pnpm audit`.
 
 ## Dónde editar el contenido

@@ -49,6 +49,7 @@ const rest = projects.slice(1)
               <template v-else>{{ project.name }}</template>
             </h3>
             <p class="mt-1 text-muted">{{ project.tagline }}</p>
+            <p v-if="project.role" class="mt-2 text-sm text-accent">{{ project.role }}</p>
             <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Tecnologías">
               <li v-for="tech in project.tech" :key="tech" class="pill">{{ tech }}</li>
             </ul>

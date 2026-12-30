@@ -45,6 +45,9 @@ export default defineNuxtConfig({
   $production: {
     routeRules: {
       '/**': { headers: securityHeaders },
+      // 7 días, sin `immutable`: el nombre no lleva hash y la foto puede cambiar.
+      // Netlify traslada esta cabecera a las versiones de `/.netlify/images`.
+      '/images/isaac-mayne.jpg': { headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' } },
     },
   },
 
