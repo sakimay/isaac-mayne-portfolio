@@ -4,57 +4,89 @@ import { otherExperience, workExperience } from '~/data/experience'
 
 // En los ciclos el título es genérico: la descripción dice de qué son.
 const GENERIC_TITLE = 'Ciclo formativo de grado Superior'
+
+const extras = [
+  ...education.map(entry => ({
+    id: entry.id,
+    title: entry.title,
+    detail: entry.title === GENERIC_TITLE ? entry.description : undefined,
+    place: entry.institution,
+    period: entry.period,
+  })),
+  ...otherExperience.map(entry => ({
+    id: entry.id,
+    title: entry.role,
+    detail: undefined,
+    place: undefined,
+    period: entry.period,
+  })),
+]
 </script>
 
 <template>
   <section id="experiencia" class="shell section" aria-labelledby="experiencia-titulo">
-    <h2 id="experiencia-titulo" class="mb-8">Experiencia</h2>
+    <h2 id="experiencia-titulo" class="mb-5">Experiencia</h2>
 
-    <article
-      v-for="job in workExperience"
-      :id="`exp-${job.id}`"
-      :key="job.id"
-      class="grid gap-x-10 gap-y-3 border-t border-line py-8 md:grid-cols-12"
-    >
-      <div class="text-muted md:col-span-4">
-        <p>{{ job.period }}</p>
-        <p v-if="job.location" class="text-sm">{{ job.location }}</p>
-      </div>
-
-      <div class="md:col-span-8">
-        <h3 class="text-2xl">{{ job.role }}</h3>
-        <p class="mt-1 font-medium">{{ job.company }}</p>
-        <ul class="mt-4 space-y-2">
-          <li v-for="highlight in job.highlights" :key="highlight" class="serif">{{ highlight }}</li>
+    <div class="mosaic lg:grid-cols-2">
+      <article
+        v-for="job in workExperience"
+        :id="`exp-${job.id}`"
+        :key="job.id"
+        class="tile reveal"
+        :class="{ '!border-accent': job.current }"
+      >
+        <p class="flex flex-wrap items-center gap-2 text-muted">
+          <span v-if="job.current" class="now">Ahora</span>
+          {{ job.period }}
+        </p>
+        <h3 class="mt-4 text-2xl">{{ job.company }}</h3>
+        <p class="mt-1 text-lg text-accent">{{ job.role }}</p>
+        <p v-if="job.location" class="mt-1 text-sm text-faint">{{ job.location }}</p>
+        <ul class="mt-4 space-y-2 text-muted">
+          <li v-for="highlight in job.highlights" :key="highlight" class="highlight">{{ highlight }}</li>
         </ul>
-      </div>
-    </article>
+      </article>
+    </div>
 
-    <div id="formacion" class="border-t border-line pt-8">
-      <h3 class="mb-6 text-2xl">Formación y otros oficios</h3>
+    <div id="formacion" class="mt-10">
+      <h3 class="mb-4 text-2xl">Formación y otros oficios</h3>
 
-      <ul>
-        <li
-          v-for="entry in education"
-          :key="entry.id"
-          class="grid gap-x-10 border-b border-line py-3 md:grid-cols-12"
-        >
-          <p class="text-muted md:col-span-4">{{ entry.period }}</p>
-          <div class="md:col-span-8">
-            <p class="font-medium">{{ entry.title }}</p>
-            <p v-if="entry.title === GENERIC_TITLE && entry.description">{{ entry.description }}</p>
-            <p class="text-sm text-muted">{{ entry.institution }}</p>
-          </div>
-        </li>
-        <li
-          v-for="entry in otherExperience"
-          :key="entry.id"
-          class="grid gap-x-10 border-b border-line py-3 md:grid-cols-12"
-        >
-          <p class="text-muted md:col-span-4">{{ entry.period }}</p>
-          <p class="font-medium md:col-span-8">{{ entry.role }}</p>
+      <ul class="mosaic md:grid-cols-2 lg:grid-cols-4">
+        <li v-for="entry in extras" :key="entry.id" class="tile reveal flex flex-col !p-5">
+          <p class="text-sm text-accent">{{ entry.period }}</p>
+          <p class="mt-2 text-lg leading-snug font-medium">{{ entry.title }}</p>
+          <p v-if="entry.detail" class="mt-1 leading-snug">{{ entry.detail }}</p>
+          <p v-if="entry.place" class="mt-auto pt-2 text-sm text-faint">{{ entry.place }}</p>
         </li>
       </ul>
     </div>
   </section>
 </template>
+
+<style scoped>
+.now {
+  border-radius: 99px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: 0.1rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.highlight {
+  position: relative;
+  padding-left: 1.1rem;
+  line-height: 1.45;
+}
+
+.highlight::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-faint);
+}
+</style>

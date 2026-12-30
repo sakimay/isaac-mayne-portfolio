@@ -8,16 +8,16 @@ const profiles = links.filter(link => link.id !== 'email')
 </script>
 
 <template>
-  <footer id="contacto" class="contact section bg-accent py-16 text-white md:py-24">
-    <div class="shell">
+  <footer id="contacto" class="shell section pb-5">
+    <div class="tile gradient reveal !py-12 md:!px-12 md:!py-16">
       <h2>Hablemos.</h2>
 
       <p v-if="email" class="mt-6">
-        <a :href="email.href" class="email link inline-block">{{ email.value }}</a>
+        <a :href="email.href" class="email inline-block underline-offset-8 hover:underline">{{ email.value }}</a>
       </p>
 
-      <ul v-if="profiles.length" class="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-lg">
-        <li v-for="link in profiles" :key="link.id">
+      <ul v-if="profiles.length" class="mt-8 flex flex-wrap gap-3 text-lg font-medium">
+        <li v-for="link in profiles" :key="link.id" class="profile">
           <ExternalLink :href="link.href">{{ link.label }}</ExternalLink>
         </li>
       </ul>
@@ -26,16 +26,28 @@ const profiles = links.filter(link => link.id !== 'email')
 </template>
 
 <style scoped>
-.contact :deep(:focus-visible) {
-  outline-color: #fff;
-}
-
 .email {
   max-width: 100%;
-  font-size: clamp(1.5rem, 4.5vw, 4rem);
-  font-weight: 600;
-  line-height: 1.15;
+  font-size: clamp(1.375rem, 5.8vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+}
+
+.profile :deep(a) {
+  border-radius: 99px;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  padding: 0.6rem 1.4rem;
+  text-decoration: none;
+}
+
+.profile :deep(a:hover) {
+  text-decoration: underline;
+}
+
+.profile :deep(a:focus-visible) {
+  outline-offset: 3px;
 }
 </style>

@@ -26,12 +26,12 @@ Si un enlace de contacto está vacío, no se muestra. La portada se prerenderiza
 
 | Qué | Archivo |
 | --- | --- |
-| Nombre, titular, bio y especialidades | `app/data/profile.ts` |
+| Nombre, titular, bio, especialidades y recorrido | `app/data/profile.ts` |
 | Proyectos | `app/data/projects.ts` |
 | Habilidades | `app/data/skills.ts` |
 | Experiencia | `app/data/experience.ts` |
 | Formación | `app/data/education.ts` |
 
-Cada entrada de experiencia y formación lleva un `span` que dibuja su barra en el gráfico. El gráfico empieza en `CHART_START` (`app/data/timeline.ts`) y su borde «Hoy» es el mes en que se compila: para que avance hay que volver a compilar y desplegar.
+El bloque «Trabajando en…» se rellena con los empleos marcados con `current: true`. Los textos cortos de «Con qué trabajo» y «Recorrido» están en `app/data/profile.ts` (`stack` y `journey`).
 
 Las capturas de los proyectos están en `public/images/projects/` y la imagen para redes en `public/images/og.png`.

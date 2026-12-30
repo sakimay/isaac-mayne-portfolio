@@ -5,32 +5,43 @@ import { skillGroups } from '~/data/skills'
 
 <template>
   <section id="perfil" class="shell section" aria-labelledby="perfil-titulo">
-    <h2 id="perfil-titulo" class="mb-8">Perfil</h2>
+    <h2 id="perfil-titulo" class="mb-5">Perfil</h2>
 
-    <div class="grid gap-x-10 gap-y-12 border-t border-line pt-6 md:grid-cols-12">
-      <div class="md:col-span-7">
+    <div class="mosaic lg:grid-cols-4">
+      <div class="tile reveal lg:col-span-3">
         <p class="bio">{{ profile.bio }}</p>
+      </div>
 
-        <ul class="mt-8 space-y-1">
+      <div class="tile reveal">
+        <h3 class="label">Especialidades</h3>
+        <ul class="mt-4 space-y-3 text-xl leading-snug font-medium">
           <li v-for="specialty in profile.specialties" :key="specialty">{{ specialty }}</li>
         </ul>
       </div>
-
-      <dl class="md:col-span-5">
-        <div v-for="group in skillGroups" :key="group.id" class="border-b border-line py-4 first:pt-0">
-          <dt class="font-semibold">{{ group.label }}</dt>
-          <dd class="mt-1 text-muted">{{ group.skills.map(skill => skill.name).join(', ') }}</dd>
-        </div>
-      </dl>
     </div>
+
+    <ul class="skills mosaic mt-5 md:grid-cols-2 lg:grid-cols-5">
+      <li v-for="group in skillGroups" :key="group.id" class="tile reveal !p-5">
+        <h3 class="text-lg text-accent">{{ group.label }}</h3>
+        <ul class="mt-2 text-muted">
+          <li v-for="skill in group.skills" :key="skill.id">{{ skill.name }}</li>
+        </ul>
+      </li>
+    </ul>
   </section>
 </template>
 
 <style scoped>
 .bio {
-  max-width: 62ch;
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
-  line-height: 1.5;
+  max-width: 48ch;
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  line-height: 1.45;
+}
+
+/* Cinco grupos en dos columnas: el último ocupa la fila entera. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .skills > li:last-child {
+    grid-column: span 2;
+  }
 }
 </style>

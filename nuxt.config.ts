@@ -5,12 +5,7 @@ const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://isaacmayne.netlify.
 const title = 'Isaac Mayné, desarrollador web full-stack'
 const description = 'Portfolio de Isaac Mayné, desarrollador web full-stack especializado en Nuxt, Vue, TypeScript, Supabase y Cloudflare. Proyectos, experiencia y contacto.'
 const ogImage = `${siteUrl}/images/og.png`
-const ogImageAlt = `${title}: de la arquitectura al despliegue.`
-
-// «Hoy» en el gráfico: fin del mes en que se compila, como año decimal. Se fija
-// aquí para que servidor y cliente pinten lo mismo.
-const buildDate = new Date()
-const chartEnd = buildDate.getFullYear() + (buildDate.getMonth() + 1) / 12
+const ogImageAlt = `${title}. Hago webs rápidas, de principio a fin.`
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -28,15 +23,11 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
-    define: {
-      __CHART_END__: JSON.stringify(chartEnd),
-    },
   },
 
   fonts: {
     families: [
-      { name: 'Schibsted Grotesk', provider: 'google', weights: [400, 500, 600] },
-      { name: 'Source Serif 4', provider: 'google', weights: [400, 600] },
+      { name: 'Outfit', provider: 'google', weights: [400, 500, 700] },
     ],
   },
 
@@ -51,7 +42,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'es' },
       meta: [
         { name: 'description', content: description },
-        { name: 'theme-color', content: '#ECEEEB' },
+        { name: 'theme-color', content: '#0E1013' },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:site_name', content: 'Isaac Mayné' },
         { property: 'og:title', content: title },

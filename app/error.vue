@@ -13,11 +13,13 @@ useHead({
 </script>
 
 <template>
-  <main class="shell py-24">
-    <p class="text-xl text-muted">{{ error.statusCode }}</p>
-    <h1 class="mt-4">{{ message }}</h1>
-    <p class="mt-8">
-      <a href="/" class="link inline-block py-1">Volver al inicio</a>
-    </p>
+  <main class="shell py-8">
+    <div class="tile !py-16">
+      <p class="text-xl text-accent">{{ error.statusCode }}</p>
+      <h1 class="mt-4 text-5xl">{{ message }}</h1>
+      <p class="mt-8">
+        <a href="/" class="pill inline-block !px-5 !py-2 !text-base hover:border-accent">Volver al inicio</a>
+      </p>
+    </div>
   </main>
 </template>

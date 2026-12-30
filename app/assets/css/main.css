@@ -2,22 +2,24 @@
 
 /* `static`: los estilos con scope de los componentes usan estas variables. */
 @theme static {
-  --color-ground: #ECEEEB;
-  --color-surface: #F7F8F6;
-  --color-ink: #151A17;
-  --color-muted: #566058;
-  --color-line: #C5CBC5;
-  --color-accent: #1B3FAE;
+  --color-ground: #0E1013;
+  --color-surface: #171A1F;
+  --color-line: #262B33;
+  --color-ink: #F2F4F3;
+  --color-muted: #A7AFBA;
+  --color-faint: #7E8794;
+  --color-accent: #5EEAD4;
+  --color-blue: #3B82F6;
+  --color-on-accent: #04121F;
 
-  --font-sans: "Schibsted Grotesk", sans-serif;
-  --font-serif: "Source Serif 4", serif;
+  --font-sans: "Outfit", sans-serif;
 }
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 1.5rem;
   }
 
   body {
@@ -28,63 +30,113 @@
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
+    outline-offset: 3px;
   }
 
-  h1 {
-    max-width: 22ch;
-    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
-    font-weight: 600;
-    line-height: 1.03;
-    letter-spacing: -0.03em;
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  @media (min-width: 48rem) {
-    h1 {
-      max-width: 65rem;
-    }
-  }
-
   h2 {
-    font-size: clamp(1.75rem, 3vw, 2.75rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.05;
   }
 
   h3 {
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    line-height: 1.15;
   }
 }
 
 @layer components {
   .shell {
-    width: min(100% - 2.5rem, 80rem);
+    width: min(100% - 2rem, 80rem);
     margin-inline: auto;
   }
 
+  @media (min-width: 48rem) {
+    .shell {
+      width: min(100% - 4rem, 80rem);
+    }
+  }
+
   .section {
-    margin-top: clamp(5rem, 11vw, 9rem);
+    margin-top: clamp(4rem, 8vw, 6.5rem);
   }
 
-  .serif {
-    max-width: 62ch;
-    font-family: var(--font-serif);
-    font-size: 1.125rem;
-    line-height: 1.6;
+  .mosaic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
   }
 
-  .link {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
+  .tile {
+    border: 1px solid var(--color-line);
+    border-radius: 28px;
+    background: var(--color-surface);
+    padding: clamp(1.5rem, 3vw, 2rem);
   }
 
-  .link:hover {
-    text-decoration-thickness: 2px;
+  .label {
+    color: var(--color-faint);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .gradient {
+    border: 0;
+    background: linear-gradient(160deg, var(--color-accent), var(--color-blue));
+    color: var(--color-on-accent);
+  }
+
+  .gradient :focus-visible {
+    outline-color: var(--color-on-accent);
+  }
+
+  /* El bloque entero enlazado lleva el contorno por dentro. */
+  .gradient:focus-visible {
+    outline-color: var(--color-on-accent);
+    outline-offset: -8px;
+  }
+
+  .pill {
+    border-radius: 99px;
+    border: 1px solid var(--color-line);
+    padding: 0.2rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  /* Tarjetas enlazadas: se elevan al pasar el cursor. */
+  .lift {
+    transition: transform 250ms ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* Aparición al hacer scroll. Sin soporte, todo se ve desde el principio. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 140px;
+    }
+  }
+}
+
+/* Usa `translate` para no pisar el `transform` del hover. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
   }
 }
 
@@ -97,5 +149,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .lift:hover {
+    transform: none;
   }
 }
