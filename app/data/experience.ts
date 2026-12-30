@@ -15,6 +15,18 @@ export const workExperience: WorkExperienceEntry[] = [
     ],
   },
   {
+    id: 'padelnroll',
+    role: 'Fundador',
+    company: 'PadelnRoll',
+    period: 'Jul. 2026 - Actualidad',
+    current: true,
+    highlights: [
+      'Portal especializado en pádel con análisis de productos, comparativas y recomendaciones personalizadas.',
+      'Diseño y desarrollo de la plataforma con Nuxt, Vue y Supabase (PostgreSQL).',
+      'Gestión del producto y del contenido como fundador.',
+    ],
+  },
+  {
     id: 'global-planing-solutions',
     role: 'Desarrollador web Fullstack',
     company: 'Global Planing Solutions',

@@ -3,10 +3,9 @@ import { useContactLinks, useEmail } from '~/data/contact'
 import { workExperience } from '~/data/experience'
 import { profile } from '~/data/profile'
 
-const current = workExperience
-  .filter(job => job.current)
-  .map(job => job.company.split(' · ')[0])
-  .join(' y ')
+const current = new Intl.ListFormat('es').format(
+  workExperience.filter(job => job.current).map(job => job.company.split(' · ')[0]!),
+)
 
 const [firstName, ...lastNames] = profile.name.split(' ')
 
