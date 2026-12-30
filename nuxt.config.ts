@@ -5,7 +5,7 @@ const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://isaacmayne.netlify.
 const title = 'Isaac Mayné, desarrollador web full-stack'
 const description = 'Portfolio de Isaac Mayné, desarrollador web full-stack especializado en Nuxt, Vue, TypeScript, Supabase y Cloudflare. Proyectos, experiencia y contacto.'
 const ogImage = `${siteUrl}/images/og.png`
-const ogImageAlt = `${title}. Hago webs rápidas, de principio a fin.`
+const ogImageAlt = 'Isaac Mayné. Desarrollador full-stack. Creo plataformas web de principio a fin.'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({

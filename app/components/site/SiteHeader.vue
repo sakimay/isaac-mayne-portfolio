@@ -16,10 +16,10 @@ const links = [
     </NuxtLink>
 
     <nav aria-label="Principal">
-      <ul class="flex flex-wrap gap-1.5 sm:gap-2">
+      <ul class="flex flex-wrap gap-1 sm:gap-2">
         <li v-for="link in links" :key="link.href">
           <!-- <a> nativo: al saltar a un ancla el foco de teclado sigue a la sección. -->
-          <a :href="link.href" class="pill inline-block !px-2.5 py-1 sm:!px-3 hover:border-accent hover:text-ink">
+          <a :href="link.href" class="pill inline-block !px-2 !text-[0.8125rem] py-1 sm:!px-3 sm:!text-sm hover:border-accent hover:text-ink">
             {{ link.label }}
           </a>
         </li>
