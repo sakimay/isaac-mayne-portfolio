@@ -16,14 +16,14 @@ export const workExperience: WorkExperienceEntry[] = [
   },
   {
     id: 'padelnroll',
-    role: 'Fundador',
+    role: 'Cofundador',
     company: 'PadelnRoll',
     period: 'Jul. 2026 - Actualidad',
     current: true,
     highlights: [
       'Portal especializado en pádel con análisis de productos, comparativas y recomendaciones personalizadas.',
       'Diseño y desarrollo de la plataforma con Nuxt, Vue y Supabase (PostgreSQL).',
-      'Gestión del producto y del contenido como fundador.',
+      'Responsable de producto y desarrollo; mi socio gestiona el blog y las redes sociales.',
     ],
   },
   {

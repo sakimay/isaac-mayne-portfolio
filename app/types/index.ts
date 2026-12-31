@@ -61,6 +61,10 @@ export interface Profile {
   stack: string[]
   journey: string[]
   bio: string
+  story: string
+  highlight: { value: string, unit: string, text: string }
+  offCode: string
+  languages: { name: string, level: string }[]
   tech: string[]
   specialties: string[]
 }

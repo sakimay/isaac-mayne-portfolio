@@ -27,7 +27,7 @@ export const projects: Project[] = [
     id: 'padelnroll',
     name: 'PadelnRoll',
     tagline: 'Análisis y comparativas de material de pádel.',
-    role: 'Fundador. Producto, diseño y desarrollo.',
+    role: 'Cofundador. Producto, diseño y desarrollo.',
     description: 'Portal especializado en pádel con análisis de productos, comparativas, recomendaciones personalizadas y contenido para ayudar a los jugadores a elegir el mejor equipamiento.',
     tech: ['Nuxt', 'Vue', 'PostgreSQL', 'Supabase'],
     status: 'online',
