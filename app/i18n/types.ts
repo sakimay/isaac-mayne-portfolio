@@ -81,7 +81,7 @@ export interface Messages {
   }
   contact: {
     title: string
-    emailFallback: string
+    emailFallback: string, copy: string, copied: string
     noScript: string
   }
   error: {

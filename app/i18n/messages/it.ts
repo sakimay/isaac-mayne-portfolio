@@ -175,6 +175,8 @@ const it: Messages = {
   contact: {
     title: 'Parliamone.',
     emailFallback: 'Scrivimi un\'email',
+    copy: 'Copia email',
+    copied: 'Email copiata',
     noScript: 'Per vedere l\'indirizzo email è necessario JavaScript.',
   },
   error: {

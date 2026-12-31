@@ -175,6 +175,8 @@ const ca: Messages = {
   contact: {
     title: 'Parlem.',
     emailFallback: 'Escriu-me un correu',
+    copy: 'Copiar l\'email',
+    copied: 'Email copiat',
     noScript: 'Per veure l\'adreça de correu cal JavaScript.',
   },
   error: {

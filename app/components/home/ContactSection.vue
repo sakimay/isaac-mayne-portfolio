@@ -8,6 +8,20 @@ const { t } = useI18n()
 const profiles = useContactLinks()
 const { hasEmail, address } = useEmail()
 
+// Para quien no tiene una aplicación de correo asociada a «mailto».
+const copied = ref(false)
+async function copyEmail() {
+  if (!address.value) return
+  try {
+    await navigator.clipboard.writeText(address.value)
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2500)
+  }
+  catch {
+    // Sin permiso para el portapapeles: la dirección sigue visible para copiarla a mano.
+  }
+}
+
 // Con `v-html`: un <noscript> escrito en la plantilla provoca avisos de hidratación.
 const noScript = `<noscript><p class="mt-3 text-lg">${t.contact.noScript}</p></noscript>`
 </script>
@@ -21,6 +35,10 @@ const noScript = `<noscript><p class="mt-3 text-lg">${t.contact.noScript}</p></n
         <p class="mt-6">
           <a v-if="address" :href="`mailto:${address}`" class="email inline-block underline-offset-8 hover:underline">{{ address }}</a>
           <span v-else class="email inline-block">{{ t.contact.emailFallback }}</span>
+        </p>
+        <p v-if="address" class="mt-4">
+          <button type="button" class="copy text-lg font-medium" @click="copyEmail">{{ copied ? t.contact.copied : t.contact.copy }}</button>
+          <span class="sr-only" aria-live="polite">{{ copied ? t.contact.copied : '' }}</span>
         </p>
         <div v-html="noScript" />
       </template>
@@ -42,6 +60,17 @@ const noScript = `<noscript><p class="mt-3 text-lg">${t.contact.noScript}</p></n
   line-height: 1.1;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+}
+
+.copy {
+  cursor: pointer;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  padding: 0.5rem 1.4rem;
+}
+
+.copy:hover {
+  text-decoration: underline;
 }
 
 .profile :deep(a) {
