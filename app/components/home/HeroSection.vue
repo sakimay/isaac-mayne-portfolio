@@ -4,7 +4,7 @@ import { workExperience } from '~/data/experience'
 import { profile } from '~/data/profile'
 
 const current = new Intl.ListFormat('es').format(
-  workExperience.filter(job => job.current).map(job => job.company.split(' · ')[0]!),
+  workExperience.filter(job => job.featured).map(job => job.company.split(' · ')[0]!),
 )
 
 const [firstName, ...lastNames] = profile.name.split(' ')

@@ -2,9 +2,23 @@ import type { OtherExperienceEntry, WorkExperienceEntry } from '~/types'
 
 export const workExperience: WorkExperienceEntry[] = [
   {
+    id: 'global-planing-solutions',
+    role: 'Desarrollador web Fullstack',
+    company: 'Global Planing Solutions',
+    location: 'Barcelona',
+    period: 'Abr. 2025 - Actualidad',
+    current: true,
+    featured: true,
+    highlights: [
+      'Desarrollo de aplicaciones web utilizando Vue.js y Node.js, asegurando una arquitectura moderna y escalable.',
+      'Desarrollo de aplicaciones móviles nativas en Swift y Java, adaptando soluciones a las necesidades específicas de cada cliente.',
+      'Integración de Capacitor para crear aplicaciones híbridas, permitiendo el despliegue en múltiples plataformas con un único código base.',
+    ],
+  },
+  {
     id: 'rock-runners',
     role: 'Fundador',
-    company: 'Rock Runners',
+    company: 'Rock Runners · Proyecto personal',
     location: 'Sant Cugat del Vallès, Cataluña, España · En remoto',
     period: 'Ago. 2024 - Actualidad',
     current: true,
@@ -17,26 +31,13 @@ export const workExperience: WorkExperienceEntry[] = [
   {
     id: 'padelnroll',
     role: 'Cofundador',
-    company: 'PadelnRoll',
+    company: 'PadelnRoll · Proyecto personal',
     period: 'Jul. 2026 - Actualidad',
     current: true,
     highlights: [
       'Portal especializado en pádel con análisis de productos, comparativas y recomendaciones personalizadas.',
       'Diseño y desarrollo de la plataforma con Nuxt, Vue y Supabase (PostgreSQL).',
       'Responsable de producto y desarrollo; mi socio gestiona el blog y las redes sociales.',
-    ],
-  },
-  {
-    id: 'global-planing-solutions',
-    role: 'Desarrollador web Fullstack',
-    company: 'Global Planing Solutions',
-    location: 'Barcelona',
-    period: 'Abr. 2025 - Actualidad',
-    current: true,
-    highlights: [
-      'Desarrollo de aplicaciones web utilizando Vue.js y Node.js, asegurando una arquitectura moderna y escalable.',
-      'Desarrollo de aplicaciones móviles nativas en Swift y Java, adaptando soluciones a las necesidades específicas de cada cliente.',
-      'Integración de Capacitor para crear aplicaciones híbridas, permitiendo el despliegue en múltiples plataformas con un único código base.',
     ],
   },
   {
@@ -69,12 +70,14 @@ export const otherExperience: OtherExperienceEntry[] = [
   {
     id: 'tecnico-soporte',
     role: 'Técnico de soporte informático',
+    company: 'Maristes Sants-Les Corts',
     period: 'Sept. 2020 - Sept. 2021',
     description: 'Soporte a usuarios, mantenimiento de equipos y colaboración en proyectos educativos.',
   },
   {
     id: 'profesor-natacion',
-    role: 'Profesor de natación',
+    role: 'Profesor de natación y monitor de tiempo libre',
+    company: 'Maristes Sants-Les Corts',
     period: '2008 - 2021',
     description: 'Enseñanza y organización de actividades, desarrollo de liderazgo y trabajo en equipo.',
   },

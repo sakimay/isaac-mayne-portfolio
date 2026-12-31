@@ -17,7 +17,7 @@ const extras = [
     id: entry.id,
     title: entry.role,
     detail: undefined,
-    place: undefined,
+    place: entry.company,
     period: entry.period,
   })),
 ]
@@ -33,10 +33,10 @@ const extras = [
         :id="`exp-${job.id}`"
         :key="job.id"
         class="tile reveal"
-        :class="{ '!border-accent': job.current }"
+        :class="{ '!border-accent lg:col-span-2': job.featured }"
       >
         <p class="flex flex-wrap items-center gap-2 text-muted">
-          <span v-if="job.current" class="now">Ahora</span>
+          <span v-if="job.current" class="now">{{ job.featured ? 'Puesto actual' : 'Ahora' }}</span>
           {{ job.period }}
         </p>
         <h3 class="mt-4 text-2xl">{{ job.company }}</h3>

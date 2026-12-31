@@ -35,12 +35,14 @@ export interface WorkExperienceEntry {
   location?: string
   period: string
   current?: boolean
+  featured?: boolean
   highlights: string[]
 }
 
 export interface OtherExperienceEntry {
   id: string
   role: string
+  company?: string
   period: string
   description: string
 }
