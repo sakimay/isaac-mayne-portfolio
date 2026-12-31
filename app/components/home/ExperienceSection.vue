@@ -1,31 +1,31 @@
 <script setup lang="ts">
 import { education } from '~/data/education'
 import { otherExperience, workExperience } from '~/data/experience'
+import { formatPeriod, useI18n } from '~/i18n'
 
-// En los ciclos el título es genérico: la descripción dice de qué son.
-const GENERIC_TITLE = 'Ciclo formativo de grado Superior'
+const { t } = useI18n()
 
 const extras = [
   ...education.map(entry => ({
     id: entry.id,
-    title: entry.title,
-    detail: entry.title === GENERIC_TITLE ? entry.description : undefined,
+    title: t.experience.education[entry.id].title,
+    detail: t.experience.education[entry.id].detail,
     place: entry.institution,
-    period: entry.period,
+    period: formatPeriod(entry.period, t),
   })),
   ...otherExperience.map(entry => ({
     id: entry.id,
-    title: entry.role,
-    detail: undefined,
+    title: t.experience.others[entry.id].role,
+    detail: null,
     place: entry.company,
-    period: entry.period,
+    period: formatPeriod(entry.period, t),
   })),
 ]
 </script>
 
 <template>
   <section id="experiencia" class="shell section" aria-labelledby="experiencia-titulo">
-    <h2 id="experiencia-titulo" class="mb-5">Experiencia</h2>
+    <h2 id="experiencia-titulo" class="mb-5">{{ t.experience.title }}</h2>
 
     <div class="mosaic lg:grid-cols-2">
       <article
@@ -36,20 +36,20 @@ const extras = [
         :class="{ '!border-accent lg:col-span-2': job.featured }"
       >
         <p class="flex flex-wrap items-center gap-2 text-muted">
-          <span v-if="job.current" class="now">{{ job.featured ? 'Puesto actual' : 'Ahora' }}</span>
-          {{ job.period }}
+          <span v-if="job.current" class="now">{{ job.featured ? t.experience.currentJob : t.experience.now }}</span>
+          {{ formatPeriod(job.period, t) }}
         </p>
-        <h3 class="mt-4 text-2xl">{{ job.company }}</h3>
-        <p class="mt-1 text-lg text-accent">{{ job.role }}</p>
-        <p v-if="job.location" class="mt-1 text-sm text-faint">{{ job.location }}</p>
+        <h3 class="mt-4 text-2xl">{{ job.personal ? `${job.company} · ${t.experience.personalProject}` : job.company }}</h3>
+        <p class="mt-1 text-lg text-accent">{{ t.experience.jobs[job.id].role }}</p>
+        <p v-if="t.experience.jobs[job.id].location" class="mt-1 text-sm text-faint">{{ t.experience.jobs[job.id].location }}</p>
         <ul class="mt-4 space-y-2 text-muted">
-          <li v-for="highlight in job.highlights" :key="highlight" class="highlight">{{ highlight }}</li>
+          <li v-for="highlight in t.experience.jobs[job.id].highlights" :key="highlight" class="highlight">{{ highlight }}</li>
         </ul>
       </article>
     </div>
 
     <div id="formacion" class="mt-10">
-      <h3 class="mb-4 text-2xl">Formación y otros oficios</h3>
+      <h3 class="mb-4 text-2xl">{{ t.experience.educationTitle }}</h3>
 
       <ul class="mosaic md:grid-cols-2 lg:grid-cols-4">
         <li v-for="entry in extras" :key="entry.id" class="tile reveal flex flex-col !p-5">

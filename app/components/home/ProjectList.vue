@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { profile } from '~/data/profile'
 import { projects } from '~/data/projects'
+import { useI18n } from '~/i18n'
 import type { Project } from '~/types'
 
 // Posición de cada proyecto en la rejilla. Uno nuevo ocupa una celda pequeña.
@@ -13,13 +14,15 @@ const small = { tile: '', media: 'aspect-[16/10]', sizes: '100vw md:50vw lg:25vw
 layouts.luckyrunners = { ...small, media: 'aspect-[16/10] media--center' }
 const layout = (project: Project) => layouts[project.id] ?? small
 
+const { t } = useI18n()
+
 const lead = projects[0]!
 const rest = projects.slice(1)
 </script>
 
 <template>
   <section id="proyectos" class="shell mt-5" aria-labelledby="proyectos-titulo">
-    <h2 id="proyectos-titulo" class="sr-only">Proyectos</h2>
+    <h2 id="proyectos-titulo" class="sr-only">{{ t.projects.title }}</h2>
 
     <div class="mosaic md:grid-cols-2 lg:grid-cols-4">
       <template v-for="(group, index) in [[lead], rest]" :key="index">
@@ -32,7 +35,7 @@ const rest = projects.slice(1)
           <div v-if="project.image" class="media" :class="layout(project).media">
             <NuxtImg
               :src="project.image.src"
-              :alt="project.image.alt"
+              :alt="t.projects.items[project.id].imageAlt"
               :width="project.image.width"
               :height="project.image.height"
               format="webp"
@@ -44,13 +47,13 @@ const rest = projects.slice(1)
           <div class="p-5">
             <h3 class="text-2xl">
               <a v-if="project.url" :href="project.url" target="_blank" rel="noopener noreferrer" class="stretched">
-                {{ project.name }}<span class="sr-only"> (se abre en una nueva pestaña)</span><span aria-hidden="true">&nbsp;↗</span>
+                {{ project.name }}<span class="sr-only"> ({{ t.ui.newTab }})</span><span aria-hidden="true">&nbsp;↗</span>
               </a>
               <template v-else>{{ project.name }}</template>
             </h3>
-            <p class="mt-1 text-muted">{{ project.tagline }}</p>
-            <p v-if="project.role" class="mt-2 text-sm text-accent">{{ project.role }}</p>
-            <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Tecnologías">
+            <p class="mt-1 text-muted">{{ t.projects.items[project.id].tagline }}</p>
+            <p class="mt-2 text-sm text-accent">{{ t.projects.items[project.id].role }}</p>
+            <ul class="mt-3 flex flex-wrap gap-1.5" :aria-label="t.projects.technologies">
               <li v-for="tech in project.tech" :key="tech" class="pill">{{ tech }}</li>
             </ul>
           </div>
@@ -58,18 +61,19 @@ const rest = projects.slice(1)
 
         <!-- La maqueta intercala el stack justo después del proyecto principal. -->
         <div v-if="index === 0" class="tile md:col-span-2 lg:col-span-1">
-          <h3 class="label">Con qué trabajo</h3>
+          <h3 class="label">{{ t.projects.stackTitle }}</h3>
           <ul class="stack">
             <li v-for="item in profile.stack" :key="item">{{ item }}</li>
+            <li>{{ t.projects.stackAi }}</li>
           </ul>
         </div>
       </template>
 
       <div class="tile journey reveal flex flex-col justify-between gap-4 md:col-span-2">
-        <h3 class="label">Recorrido</h3>
+        <h3 class="label">{{ t.projects.journeyTitle }}</h3>
         <ol>
           <li v-for="(step, index) in profile.journey" :key="step">
-            <component :is="step === 'desarrollo web' ? 'strong' : 'span'">{{ step }}</component>
+            <component :is="step === 'web' ? 'strong' : 'span'">{{ t.projects.journey[step] }}</component>
             <span v-if="index < profile.journey.length - 1" aria-hidden="true"> →</span>
           </li>
         </ol>

@@ -1,74 +1,78 @@
+// Uniones explícitas: una entrada nueva obliga a traducirla en `app/i18n/messages`.
+export type ProjectId = 'rock-runners' | 'kugat-studio' | 'padelnroll' | 'luckyrunners'
+export type JobId = 'global-planing-solutions' | 'rock-runners' | 'padelnroll' | 'depatro-sl' | 'rica-design'
+export type OtherExperienceId = 'tecnico-soporte' | 'profesor-natacion'
+export type EducationId =
+  | 'programacion-inteligente'
+  | 'react-typescript'
+  | 'vue-fernando-herrera'
+  | 'grado-superior-dam'
+  | 'grado-superior-topografia'
+  | 'tecnico-sonido'
+export type SkillGroupId = 'frontend' | 'backend' | 'database' | 'cloud' | 'automation'
+export type TranslatedSkillId = 'llm' | 'agents' | 'seo'
+export type JourneyId = 'music' | 'surveying' | 'swimming' | 'web' | 'product'
+
+/** 'AAAA' o 'AAAA-MM'. `to: 'present'` es la actualidad; sin `to`, fecha única. */
+export interface Period {
+  from: string
+  to?: string
+}
+
 export interface Project {
-  id: string
+  id: ProjectId
   name: string
   description: string
-  /** Una línea, visible en la tarjeta. */
-  tagline: string
   tech: string[]
   status: 'online' | 'offline' | 'in-development'
   url?: string
   repoUrl?: string
-  role?: string
   image?: {
     src: string
-    alt: string
     width: number
     height: number
   }
 }
 
-export interface Skill {
-  id: string
-  name: string
-}
+/** Sin `name`, el nombre se traduce. */
+export type Skill =
+  | { id: string, name: string }
+  | { id: TranslatedSkillId, name?: undefined }
 
 export interface SkillGroup {
-  id: string
-  label: string
+  id: SkillGroupId
   skills: Skill[]
 }
 
 export interface WorkExperienceEntry {
-  id: string
-  role: string
+  id: JobId
   company: string
-  location?: string
-  period: string
+  personal?: boolean
+  period: Period
   current?: boolean
   featured?: boolean
-  highlights: string[]
 }
 
 export interface OtherExperienceEntry {
-  id: string
-  role: string
+  id: OtherExperienceId
   company?: string
-  period: string
+  period: Period
   description: string
 }
 
 export interface EducationEntry {
-  id: string
-  title: string
+  id: EducationId
   institution: string
-  period: string
+  period: Period
   description?: string
 }
 
 export interface Profile {
   name: string
   photo: string
-  role: string
-  headline: string
   stack: string[]
-  journey: string[]
-  bio: string
-  story: string
-  highlight: { value: string, unit: string, text: string }
-  offCode: string
-  languages: { name: string, level: string }[]
+  journey: JourneyId[]
   tech: string[]
-  specialties: string[]
 }
 
 export interface ContactLink {

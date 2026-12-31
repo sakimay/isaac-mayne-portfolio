@@ -1,11 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
+import { alternates, localePath, locales } from './app/i18n/locales'
 
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://isaacmayne.netlify.app'
 
-const title = 'Isaac Mayné, desarrollador web full-stack'
-const description = 'Portfolio de Isaac Mayné, desarrollador web full-stack especializado en Nuxt, Vue, TypeScript, Supabase y Cloudflare. Proyectos, experiencia y contacto.'
-const ogImage = `${siteUrl}/images/og.png`
-const ogImageAlt = 'Isaac Mayné. Desarrollador full-stack. Creo plataformas web de principio a fin.'
 
 // El email no viaja en claro (HTML, payload ni JS): se invierte y se pasa a base64.
 // Se decodifica en el navegador (app/data/contact.ts). Frena a los rastreadores
@@ -77,26 +74,16 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title,
+      // Título, descripción y textos de redes dependen del idioma: ver `pages/index.vue`.
       htmlAttrs: { lang: 'es' },
       meta: [
-        { name: 'description', content: description },
         { name: 'theme-color', content: '#0E1013' },
         { name: 'robots', content: 'index, follow' },
         { property: 'og:site_name', content: 'Isaac Mayné' },
-        { property: 'og:title', content: title },
-        { property: 'og:description', content: description },
         { property: 'og:type', content: 'website' },
-        { property: 'og:image', content: ogImage },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: ogImageAlt },
-        { property: 'og:locale', content: 'es_ES' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: title },
-        { name: 'twitter:description', content: description },
-        { name: 'twitter:image', content: ogImage },
-        { name: 'twitter:image:alt', content: ogImageAlt },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
@@ -108,13 +95,21 @@ export default defineNuxtConfig({
     strict: true,
   },
 
+  sitemap: {
+    // Solo las cuatro portadas, cada una con sus equivalentes en otros idiomas.
+    excludeAppSources: true,
+    urls: locales.map(locale => ({ loc: localePath(locale), alternatives: alternates(siteUrl) })),
+  },
+
   // Sirve HTML, JS y CSS precomprimidos (gzip y brotli).
   nitro: {
     compressPublicAssets: true,
+    // Genera `ca.html` y no `ca/index.html`: así Netlify no redirige `/ca` a `/ca/`.
+    prerender: { autoSubfolderIndex: false },
   },
 
   routeRules: {
-    '/': { prerender: true },
+    ...Object.fromEntries(locales.map(locale => [localePath(locale), { prerender: true }])),
   },
 
   runtimeConfig: {

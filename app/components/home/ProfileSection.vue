@@ -1,49 +1,51 @@
 <script setup lang="ts">
-import { profile } from '~/data/profile'
 import { skillGroups } from '~/data/skills'
+import { useI18n } from '~/i18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <section id="perfil" class="shell section" aria-labelledby="perfil-titulo">
-    <h2 id="perfil-titulo" class="mb-5">Perfil</h2>
+    <h2 id="perfil-titulo" class="mb-5">{{ t.profile.title }}</h2>
 
     <div class="mosaic lg:grid-cols-4">
       <div class="tile reveal lg:col-span-3">
-        <h3 class="label mb-4">Sobre mí</h3>
-        <p class="bio">{{ profile.bio }}</p>
+        <h3 class="label mb-4">{{ t.profile.about }}</h3>
+        <p class="bio">{{ t.profile.bio }}</p>
       </div>
 
       <div class="tile reveal">
-        <h3 class="label">Especialidades</h3>
+        <h3 class="label">{{ t.profile.specialtiesTitle }}</h3>
         <ul class="mt-4 space-y-3 text-xl leading-snug font-medium">
-          <li v-for="specialty in profile.specialties" :key="specialty">{{ specialty }}</li>
+          <li v-for="specialty in t.profile.specialties" :key="specialty">{{ specialty }}</li>
         </ul>
       </div>
     </div>
 
     <div class="mosaic mt-5 md:grid-cols-2 lg:grid-cols-4">
       <div class="tile reveal md:col-span-2 lg:row-span-2">
-        <h3 class="label">De la música al código</h3>
-        <p class="mt-4 text-xl leading-relaxed">{{ profile.story }}</p>
+        <h3 class="label">{{ t.profile.storyTitle }}</h3>
+        <p class="mt-4 text-xl leading-relaxed">{{ t.profile.story }}</p>
       </div>
 
       <div class="tile reveal md:col-span-2">
-        <h3 class="label">Proyecto destacado</h3>
+        <h3 class="label">{{ t.profile.highlightTitle }}</h3>
         <p class="mt-3 text-accent">
-          <strong class="figure">{{ profile.highlight.value }}</strong> <span class="text-xl">{{ profile.highlight.unit }}</span>
+          <strong class="figure">{{ t.profile.highlight.value }}</strong> <span class="text-xl">{{ t.profile.highlight.unit }}</span>
         </p>
-        <p class="mt-2 text-muted">{{ profile.highlight.text }}</p>
+        <p class="mt-2 text-muted">{{ t.profile.highlight.text }}</p>
       </div>
 
       <div class="tile reveal">
-        <h3 class="label">Fuera del código</h3>
-        <p class="mt-4 text-muted">{{ profile.offCode }}</p>
+        <h3 class="label">{{ t.profile.offCodeTitle }}</h3>
+        <p class="mt-4 text-muted">{{ t.profile.offCode }}</p>
       </div>
 
       <div class="tile reveal">
-        <h3 class="label">Idiomas</h3>
+        <h3 class="label">{{ t.profile.languagesTitle }}</h3>
         <dl class="mt-4 space-y-3">
-          <div v-for="language in profile.languages" :key="language.name">
+          <div v-for="language in t.profile.languages" :key="language.name">
             <dt class="font-medium">{{ language.name }}</dt>
             <dd class="text-muted">{{ language.level }}</dd>
           </div>
@@ -53,9 +55,9 @@ import { skillGroups } from '~/data/skills'
 
     <ul class="skills mosaic mt-5 md:grid-cols-2 lg:grid-cols-5">
       <li v-for="group in skillGroups" :key="group.id" class="tile reveal !p-5">
-        <h3 class="text-lg text-accent">{{ group.label }}</h3>
+        <h3 class="text-lg text-accent">{{ t.skills.groups[group.id] }}</h3>
         <ul class="mt-2 text-muted">
-          <li v-for="skill in group.skills" :key="skill.id">{{ skill.name }}</li>
+          <li v-for="skill in group.skills" :key="skill.id">{{ skill.name === undefined ? t.skills.items[skill.id] : skill.name }}</li>
         </ul>
       </li>
     </ul>

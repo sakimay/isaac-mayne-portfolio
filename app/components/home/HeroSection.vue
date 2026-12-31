@@ -2,15 +2,20 @@
 import { useContactLinks, useEmail } from '~/data/contact'
 import { workExperience } from '~/data/experience'
 import { profile } from '~/data/profile'
+import { useI18n } from '~/i18n'
+import { localeTags } from '~/i18n/locales'
 
-const current = new Intl.ListFormat('es').format(
-  workExperience.filter(job => job.featured).map(job => job.company.split(' · ')[0]!),
+const { locale, t } = useI18n()
+
+const current = new Intl.ListFormat(localeTags[locale]).format(
+  workExperience.filter(job => job.featured).map(job => job.company),
 )
 
 const [firstName, ...lastNames] = profile.name.split(' ')
 
 // «full-stack» no debe partirse por el guion al final de una línea.
-const headline = profile.headline.split(/(full-stack)/)
+// Las posiciones impares del resultado son las coincidencias.
+const headline = t.hero.headline.split(/(full-stack)/i)
 
 // Sin contactos configurados, el bloque no enlaza a ningún sitio.
 const hasContact = useEmail().hasEmail || useContactLinks().length > 0
@@ -21,13 +26,13 @@ const hasContact = useEmail().hasEmail || useContactLinks().length > 0
     <div class="tile hero flex flex-col justify-between gap-10 lg:col-span-3">
       <p v-if="current" class="flex items-start gap-2.5 text-lg text-muted">
         <span class="dot" aria-hidden="true" />
-        Trabajando en {{ current }}
+        {{ t.hero.workingAt(current) }}
       </p>
 
       <h1>
-        Hola, soy {{ firstName }}<span class="sr-only">{{ ` ${lastNames.join(' ')}` }}</span>.
+        {{ t.hero.greeting }}{{ firstName }}<span class="sr-only">{{ ` ${lastNames.join(' ')}` }}</span>.
         <span class="block text-faint">
-          <template v-for="(part, index) in headline" :key="index"><span v-if="part === 'full-stack'" class="whitespace-nowrap">{{ part }}</span><template v-else>{{ part }}</template></template>
+          <template v-for="(part, index) in headline" :key="index"><span v-if="index % 2" class="whitespace-nowrap">{{ part }}</span><template v-else>{{ part }}</template></template>
         </span>
       </h1>
     </div>
@@ -37,7 +42,7 @@ const hasContact = useEmail().hasEmail || useContactLinks().length > 0
       <div class="photo">
         <NuxtImg
           :src="profile.photo"
-          :alt="`Foto de ${profile.name}`"
+          :alt="t.hero.photoAlt(profile.name)"
           width="400"
           height="400"
           densities="1x 2x"
@@ -53,8 +58,8 @@ const hasContact = useEmail().hasEmail || useContactLinks().length > 0
         class="tile gradient flex flex-1 flex-col justify-between gap-8"
         :class="{ lift: hasContact }"
       >
-        <span class="text-xl font-medium lg:text-lg xl:text-xl">¿Tienes una idea?</span>
-        <span v-if="hasContact" class="write leading-none font-bold">Escríbeme <span aria-hidden="true">↗</span></span>
+        <span class="text-xl font-medium lg:text-lg xl:text-xl">{{ t.hero.idea }}</span>
+        <span v-if="hasContact" class="write leading-none font-bold">{{ t.hero.write }} <span aria-hidden="true">↗</span></span>
       </component>
     </div>
   </div>
@@ -66,7 +71,9 @@ const hasContact = useEmail().hasEmail || useContactLinks().length > 0
 }
 
 h1 {
-  font-size: clamp(2.25rem, 4.8vw, 4rem);
+  /* En pantallas muy estrechas baja para que quepa la palabra más larga. */
+  font-size: clamp(min(2.25rem, 10vw), 4.8vw, 4rem);
+  overflow-wrap: break-word;
   line-height: 1.02;
   letter-spacing: -0.03em;
 }
