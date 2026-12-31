@@ -4,7 +4,7 @@ export const workExperience: WorkExperienceEntry[] = [
   {
     id: 'rock-runners',
     role: 'Fundador',
-    company: 'Rock Runners · Autónomo',
+    company: 'Rock Runners',
     location: 'Sant Cugat del Vallès, Cataluña, España · En remoto',
     period: 'Ago. 2024 - Actualidad',
     current: true,
